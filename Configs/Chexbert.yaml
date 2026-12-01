@@ -1,0 +1,11 @@
+data:
+  raw_input_path: "/root/.cache/kagglehub/datasets/simhadrisadaram/mimic-cxr-dataset/versions/2/mimic_cxr_aug_train.csv"
+  cleaned_csv_path: "data/interim/mimic_cxr_cleaned_chexpert.csv"
+  output_dir: "data/interim/chexbert_labels"
+
+chexbert:
+  repo_url: "https://github.com/stanfordmlgroup/CheXbert.git"
+  repo_dir: "external/CheXbert"
+  weights_url: "https://huggingface.co/StanfordAIMI/RRG_scorers/resolve/main/chexbert.pth"
+  checkpoint_path: "external/CheXbert/checkpoints/chexbert.pth"
+  patch_tokenizer_path: "external/patches/bert_tokenizer.py"
