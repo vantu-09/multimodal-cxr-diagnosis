@@ -21,7 +21,7 @@ def extract_indication(text):
 
 
 # 2. Quét toàn bộ các file .txt trong thư mục dataset
-REPORTS_DIR = '../../mimic-cxr-dataset/mimic-cxr-reports/files'
+REPORTS_DIR = '../../../mimic-cxr-dataset/mimic-cxr-reports/files'
 
 report_files = glob(f'{REPORTS_DIR}/**/*.txt', recursive=True)
 print(f'Tìm thấy tổng cộng: {len(report_files)} file báo cáo.')
@@ -52,7 +52,7 @@ for file_path in tqdm(report_files, desc='Đang trích xuất Indication'):
 df_indication = pd.DataFrame(extracted_data)
 
 # 3. Đọc file nhãn hiện tại và gộp (Merge)
-df_label = pd.read_csv('../../mimic_cxr_chexbert_final.csv')
+df_label = pd.read_csv('../../../mimic_cxr_chexbert_final.csv')
 
 if 'study_id' in df_label.columns:
   df_merged = pd.merge(
@@ -69,4 +69,4 @@ df_merged['Indication'] = df_merged['Indication'].fillna('No clinical history pr
 df_merged['Indication'] = df_merged['Indication'].replace('', 'No clinical history provided')
 
 df_merged.to_csv('mimic_cxr_multimodal_clean.csv', index=False)
-print('Đã xử lý xong! File mới: mimic_cxr_multimodal_clean.csv')
+print('Done')
